@@ -55,9 +55,9 @@ button,input,summary{font:inherit;color:inherit}button{cursor:pointer}a{color:va
 .ix{width:100%;border-collapse:collapse}.ix td{padding:9px 6px;border-bottom:1px solid var(--line);vertical-align:top}.ix td:first-child{font-weight:700;white-space:nowrap}.ix a{display:inline-block;padding:2px 8px;margin:1px}
 </style>
 <section class="sec in"><label for="q" hidden>بحث</label><input id="q" type="search" placeholder="ابحث: المرافق، 2024، السؤال 14، راجح…" autocomplete="off"><div id="res" aria-live="polite"></div></section>
-<section class="sec in" id="lessons" style="padding-top:0"><h2>الدروس</h2><p id="prog"></p><div id="list"></div></section>
-<section class="sec in" id="files" style="padding-top:0" hidden><h2>ملفات للتحميل والطباعة</h2><p>كلها بصيغة PDF، وفي أعلى كل درس زر لتحميل نوطته وحدها.</p><div id="dl"></div></section>
-<section class="sec in two"><div id="exams" class="sec" style="padding:0"><h2>أسئلة الدورات</h2><p>اضغط رقم النوطة لتصل إلى السؤال، وتحته التلميح والحل.</p><table class="ix" id="xt"></table></div><div class="sec" style="padding:0"><h2>تمارين الكتاب</h2><p>وحدة نهاية متتالية، ص 101 إلى 131</p><table class="ix" id="bt"></table></div></section>
+<section class="sec in pn c-blue f-band" id="lessons"><h2>الدروس</h2><p id="prog"></p><div id="list"></div></section>
+<section class="sec in pn c-teal f-dash" id="files" hidden><h2>ملفات للتحميل والطباعة</h2><p>كلها بصيغة PDF، وفي أعلى كل درس زر لتحميل نوطته وحدها.</p><div id="dl"></div></section>
+<section class="sec in two"><div id="exams" class="sec pn c-red f-dbl"><h2>أسئلة الدورات</h2><p>اضغط رقم النوطة لتصل إلى السؤال، وتحته التلميح والحل.</p><table class="ix" id="xt"></table></div><div class="sec pn c-gold f-bar"><h2>تمارين الكتاب</h2><p>وحدة نهاية متتالية، ص 101 إلى 131</p><table class="ix" id="bt"></table></div></section>
 </div>
 <style>
 #dl{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,350px),1fr));gap:12px}#dl a{border:2px solid var(--pen);border-radius:12px;padding:12px 18px;text-decoration:none;color:var(--ink)}#dl b{display:block;color:var(--pen);font-size:22px}#dl a:hover{background:var(--soft)}.dl1{display:inline-block;margin-top:6px;font-weight:700}
@@ -70,12 +70,12 @@ button,input,summary{font:inherit;color:inherit}button{cursor:pointer}a{color:va
 .score{background:var(--hero);color:#fff;border-radius:12px;padding:16px 22px;margin:18px 0}.score b{font-size:44px;line-height:1.1;display:block}.score a{color:#fff}
 @media(max-width:760px){.mq .op{grid-template-columns:repeat(2,minmax(0,1fr))}.th .btn{padding:8px 14px}}@media(max-width:420px){.mq.long .op{grid-template-columns:minmax(0,1fr)}}
 </style>
-<div id="testsv" hidden><section class="sec in"><h2>الاختبارات</h2><p>اختبارات تدريبية من إعدادي على نموذج دورتي 2025 و 2026، وليست أوراقاً رسمية. كل اختبار من 200 درجة، ووقته بنسبة وقت الامتحان الحقيقي.</p><div id="tl"></div></section></div>
+<div id="testsv" hidden><section class="sec in pn c-vio f-tab"><h2>الاختبارات</h2><p>اختبارات تدريبية من إعدادي على نموذج دورتي 2025 و 2026، وليست أوراقاً رسمية. كل اختبار من 200 درجة، ووقته بنسبة وقت الامتحان الحقيقي.</p><div id="tl"></div></section></div>
 <div id="testv" class="in" hidden></div>
 <style>
 #wordsv dl{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:14px;margin:16px 0}
 </style>
-<div id="wordsv" hidden><section class="sec in"><h2>القاموس</h2><p>كل القواعد التي تظهر عند الضغط، في مكان واحد.</p><input id="gq" type="search" placeholder="اكتب جزءاً من الكلمة" style="width:100%;padding:12px 16px;border:2px solid var(--pen);border-radius:10px;background:var(--card)"><dl id="gl"></dl></section></div>
+<div id="wordsv" hidden><section class="sec in pn c-teal f-sq"><h2>القاموس</h2><p>كل القواعد التي تظهر عند الضغط، في مكان واحد.</p><input id="gq" type="search" placeholder="اكتب جزءاً من الكلمة" style="width:100%;padding:12px 16px;border:2px solid var(--pen);border-radius:10px;background:var(--card)"><dl id="gl"></dl></section></div>
 <style>
 .les{display:grid;grid-template-columns:minmax(0,1fr) min(var(--vw,400px),100% - 356px,(100vh - 190px)*16/9);gap:0 36px;align-items:start}
 .lh{padding-block:22px 8px;grid-column:1/-1}.lh h1{font-size:clamp(32px,4.4vw,46px)}.lh p{margin:4px 0 0;color:var(--mut)}
@@ -113,6 +113,28 @@ details{margin-top:8px}summary{cursor:pointer;font-weight:700;padding:9px 14px;b
 .pane span{position:absolute;inset-inline:0;top:8px;margin:auto;width:fit-content;max-width:94%;background:#000c;color:#fff;border-radius:8px;padding:4px 12px;font-size:17px;text-align:center;pointer-events:none}
 @media(max-width:1000px){.vid.on .fr{width:var(--vm,100%);margin-inline:auto}.vid.on .vb{flex-wrap:nowrap;overflow-x:auto}.vid .vb>*{flex:none}
 .rz{display:none}.vid.on:not(.min)~.rz{display:grid;margin-top:-12px;position:static;width:auto;height:20px;cursor:ns-resize;background:#0c0e12;border-radius:0}.rz::before{width:64px;height:6px;background:#fff}}
+</style>
+<style>
+/* لوحات الأقسام: لكل قسم لون (c-) وشكل (f-) */
+.c-blue{--pen:light-dark(#1a3fb5,#9db9ff);--pb:light-dark(#f3f6ff,#161c2b)}
+.c-gray{--pen:light-dark(#3d4a5c,#c0cad8);--pb:light-dark(#eef1f5,#1d2228)}
+.c-teal{--pen:light-dark(#0b655c,#6fd6c8);--pb:light-dark(#effaf7,#13221f)}
+.c-gold{--pen:light-dark(#854d00,#ffc46b);--pb:light-dark(#fffaeb,#262012)}
+.c-red{--pen:light-dark(#b3142b,#ff96a3);--pb:light-dark(#fff4f5,#281a1d)}
+.c-vio{--pen:light-dark(#6a2fb0,#cbaaff);--pb:light-dark(#f8f3ff,#201a2b)}
+.pn{--soft:color-mix(in srgb,var(--pen) 9%,var(--card));background:var(--pb);padding:16px 20px 18px!important;border:2px solid var(--pen);border-radius:16px}
+.pn>h2:first-child{color:var(--pen);border:0;margin-bottom:12px}.pn>h2:first-child small{color:inherit;opacity:.85}
+section.in.pn{width:calc(min(100%,1240px) - 2*max(16px,4vw));margin-block:0 28px}.two>.pn{margin-bottom:0}.two{gap:24px;align-items:start}
+#testsv .pn,#wordsv .pn{margin-block:clamp(28px,4vw,52px)}
+.f-band{overflow:clip}.f-band>h2:first-child{background:var(--pen);color:var(--bg);margin:-16px -20px 14px;padding:8px 20px}
+.f-sq{border-width:6px 2px 2px;border-radius:4px}.f-sq>h2:first-child{border-bottom:2px solid var(--pen)}
+.f-bar{border-width:0;border-inline-start:9px solid var(--pen);border-radius:6px}
+.f-dash{border-style:dashed;border-radius:22px}.f-dash>h2:first-child{border-bottom:2px dashed var(--pen)}
+.f-dbl{border:7px double var(--pen);border-radius:10px}.f-dbl>h2:first-child{text-align:center}
+.f-tab{border-radius:4px 24px 24px;margin-top:48px!important}.f-tab>h2:first-child{background:var(--pen);color:var(--bg);width:fit-content;max-width:100%;padding:4px 20px;border-radius:14px;margin-top:-40px}
+#note{counter-reset:st}#note .f-bar{counter-increment:st}#note .f-bar>h2:first-child::before{content:counter(st);display:inline-grid;place-items:center;min-width:1.5em;height:1.5em;border-radius:50%;background:var(--pen);color:var(--bg);font-size:.8em;margin-inline-end:10px}
+.chips a[class]{background:var(--pb);border:2px solid var(--pen)}.chips a[class]:hover{background:var(--pen);color:var(--bg)}
+@media(max-width:680px){.pn{padding:12px 10px 14px!important}#note .pn{margin-inline:-8px}section.in.pn,.two>.pn{width:auto;margin-inline:8px}.two>.pn{margin-inline:-8px}.f-band>h2:first-child{margin:-12px -10px 12px;padding:6px 12px}.f-tab>h2:first-child{margin-top:-34px;padding:4px 14px}}
 </style>
 <div id="lesv" class="in" hidden></div>
 </main>
@@ -214,9 +236,9 @@ let pdf=false;const pad=n=>String(n).padStart(2,'0');
 fetch('full.pdf',{method:'HEAD'}).then(r=>{if(!r.ok||!/pdf/.test(r.headers.get('content-type')||''))return;pdf=true;$('#files').hidden=false;$('#dl').innerHTML=[['full.pdf','النوطة الكاملة','329 صفحة ملونة، مع الفهارس','نهاية المتتالية - النوطة الكاملة'],['print.pdf','نسخة الطباعة','الصفحات نفسها بحبر أقل','نهاية المتتالية - نسخة الطباعة'],['tests.pdf','الاختبارات الخمسة','الأسئلة أولاً، ثم الحلول في آخر الملف','اختبارات نهاية المتتالية']].map(x=>`<a href="${x[0]}" download="${x[3]}.pdf"><b>${x[1]}</b>${x[2]}</a>`).join('');dl1()}).catch(()=>{});
 const dl1=()=>{const h=$('.lh');if(pdf&&cur&&h&&!$('.dl1',h))h.insertAdjacentHTML('beforeend',`<a class="dl1" href="note-${pad(cur)}.pdf" download="نوطة ${cur} - نهاية المتتالية.pdf">تحميل هذه النوطة PDF</a>`)};
 // الصفحات
-const NAMES={over:'نظرة عامة',board:'السبورة',steps:'الشرح',ideas:'الأفكار',exam:'الامتحان',ask:'الأسئلة'};
+const NAMES={over:'نظرة عامة',board:'السبورة',steps:'الشرح',ideas:'الأفكار',exam:'الامتحان',ask:'الأسئلة'},PN={over:'c-blue f-band',board:'c-gray f-sq',steps:'c-teal f-bar',ideas:'c-gold f-dash',exam:'c-red f-dbl',ask:'c-vio f-tab'};
 function lesson(n,sub){const l=D.L[n-1],box=$('#lesv');if(cur!==n){close();place();cur=n;nowRow=null;store.set('nm-last',n);const seen={};
- box.innerHTML=`<div class="les ${l.v?'':'full'}"><header class="lh"><h1>${n}. ${l.t}</h1><p>${l.ex}</p></header>${l.v?`<aside><div class="vid"><div class="fr"></div><div class="vb"><button class="mn">إخفاء الفيديو</button><button class="nowb" hidden>أين وصل الشرح؟</button><a href="${url()}" target="_blank" rel="noopener">يوتيوب</a><button class="mg">المكبّرة</button><button class="sz" data-d="-1" aria-label="تصغير الفيديو" title="تصغير الفيديو">−</button><button class="sz" data-d="1" aria-label="تكبير الفيديو" title="تكبير الفيديو">+</button><button class="zb zx">إغلاق المكبّرة</button><button class="zb zp">إيقاف مؤقت</button><button class="zb sz" data-z="-.5" aria-label="تقليل التكبير">−</button><span class="zb zv" aria-live="polite"></span><button class="zb sz" data-z=".5" aria-label="زيادة التكبير">+</button></div></div><div class="rz" role="separator" tabindex="0" aria-label="اسحب لتغيير حجم الفيديو" title="اسحب لتغيير حجم الفيديو"></div></aside>`:''}<article id="note"><div class="chips">${l.s.filter(s=>NAMES[s.k]&&!seen[s.k]&&(seen[s.k]=1)).map(s=>`<a href="#d${n}-${s.k}">${NAMES[s.k]}</a>`).join('')}</div>${l.s.map(s=>{const f=seen[s.k]===1?(seen[s.k]=2,` id="${s.k}"`):'';return`<section class="pt"${f}><h2>${s.t}${s.tag?` <small>${s.tag}</small>`:''}</h2>${s.sub?`<p class="sub">${s.sub}</p>`:''}${s.h}</section>`}).join('')}<div class="end">${n>1?`<a href="#d${n-1}">الدرس السابق</a>`:''}<button class="ok"></button>${n<26?`<a href="#d${n+1}">الدرس التالي</a>`:''}</div></article></div>`;
+ box.innerHTML=`<div class="les ${l.v?'':'full'}"><header class="lh"><h1>${n}. ${l.t}</h1><p>${l.ex}</p></header>${l.v?`<aside><div class="vid"><div class="fr"></div><div class="vb"><button class="mn">إخفاء الفيديو</button><button class="nowb" hidden>أين وصل الشرح؟</button><a href="${url()}" target="_blank" rel="noopener">يوتيوب</a><button class="mg">المكبّرة</button><button class="sz" data-d="-1" aria-label="تصغير الفيديو" title="تصغير الفيديو">−</button><button class="sz" data-d="1" aria-label="تكبير الفيديو" title="تكبير الفيديو">+</button><button class="zb zx">إغلاق المكبّرة</button><button class="zb zp">إيقاف مؤقت</button><button class="zb sz" data-z="-.5" aria-label="تقليل التكبير">−</button><span class="zb zv" aria-live="polite"></span><button class="zb sz" data-z=".5" aria-label="زيادة التكبير">+</button></div></div><div class="rz" role="separator" tabindex="0" aria-label="اسحب لتغيير حجم الفيديو" title="اسحب لتغيير حجم الفيديو"></div></aside>`:''}<article id="note"><div class="chips">${l.s.filter(s=>NAMES[s.k]&&!seen[s.k]&&(seen[s.k]=1)).map(s=>`<a class="${PN[s.k].split(' ')[0]}" href="#d${n}-${s.k}">${NAMES[s.k]}</a>`).join('')}</div>${l.s.map(s=>{const f=seen[s.k]===1?(seen[s.k]=2,` id="${s.k}"`):'';return`<section class="pt pn ${PN[s.k]||'c-blue'}"${f}><h2>${s.t}${s.tag?` <small>${s.tag}</small>`:''}</h2>${s.sub?`<p class="sub">${s.sub}</p>`:''}${s.h}</section>`}).join('')}<div class="end">${n>1?`<a href="#d${n-1}">الدرس السابق</a>`:''}<button class="ok"></button>${n<26?`<a href="#d${n+1}">الدرس التالي</a>`:''}</div></article></div>`;
  for(const b of $$('button.ts',box)){const a=document.createElement('a');a.className='ts';a.dataset.s=b.dataset.s;a.textContent=b.textContent;a.href=url(+b.dataset.s);a.target='_blank';a.rel='noopener';a.title='اسمع هذه اللحظة من الفيديو';b.replaceWith(a)}
  box.hidden=false;math(box);rows=$$('.sb tr[data-s]',box).filter(r=>r.dataset.s).sort((a,b)=>a.dataset.s-b.dataset.s);
  for(const d of $$('details',box))d.addEventListener('toggle',()=>math(d));
@@ -275,7 +297,7 @@ const TOUR=[
  {r:'home',s:'#q',h:'ابحث عمّا تريد',p:'اكتب اسم فكرة أو سنة دورة أو رقم سؤال، مثل: المرافق، أو 2024، ثم اضغط على النتيجة لتصل إليها.'},
  {r:'home',s:'#list a',h:'اختر درساً',p:'الدروس 26 مرتبة بترتيب دروس الأستاذ. اضغط على أي درس لفتحه. لنفتح الدرس الأول معاً.'},
  {r:'d1',s:'.vid',h:'فيديو الشرح',p:'شغّل شرح الأستاذ وأنت تقرأ النوطة. بعد تشغيله تستطيع تغيير حجمه، ووضع «المكبّرة» على أي جزء منه.'},
- {r:'d1',s:'.chips',h:'أقسام الدرس',p:'انتقل مباشرة إلى القسم الذي تريده، من النظرة العامة إلى الأسئلة.'},
+ {r:'d1',s:'.chips',h:'أقسام الدرس',p:'انتقل مباشرة إلى القسم الذي تريده، من النظرة العامة إلى الأسئلة. لكل قسم لون ثابت في كل الدروس.'},
  {r:'d1',s:'#note a.ts',h:'اسمع هذه الخطوة',p:'الرقم الأحمر هو دقيقة الشرح في الفيديو. اضغط عليه لتسمع شرح الخطوة نفسها.'},
  {r:'d1',s:'.end .ok',h:'سجّل تقدّمك',p:'عندما تنهي الدرس اضغط هنا، فتظهر كلمة «تم» بجانبه في القائمة. يُحفظ تقدّمك على هذا الجهاز فقط.'},
  {r:'tests',s:'#tl a',h:'اختبر نفسك',p:'اختبارات بوقت محدد ودرجة من 200، ومعها اختبار عشوائي يتغيّر. تظهر الحلول والقواعد بعد تسليم الورقة.'},
