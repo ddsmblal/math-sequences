@@ -255,7 +255,7 @@ function tplace(){if(tour.hidden)return;const W=innerWidth,H=innerHeight,w=tc.of
  hole.style.cssText=`left:${x}px;top:${y}px;width:${Math.max(0,x2-x)}px;height:${Math.max(0,y2-y)}px`;
  const top=y2+12+h<=H-8?y2+12:y-12-h>=8?y-12-h:H-h-12;
  tc.style.top=Math.max(8,top)+'px';tc.style.left=fit((x+x2)/2-w/2,12,W-w-12)+'px'}
-async function tgo(i){if(going||tour.hidden)return;going=true;ti=i;const t=TS[i];
+async function tgo(i){if(going||tour.hidden)return;going=true;if(i===1)TS=TOUR.filter(t=>!t.c||t.c());ti=i;const t=TS[i];
  if(!tip.hidden)close();
  if(here()!==t.r)await new Promise(ok=>{addEventListener('hashchange',ok,{once:true});location.replace('#'+t.r)});
  t.f?.();lock(true);tEl=t.s?$(t.s):null;
@@ -264,7 +264,7 @@ async function tgo(i){if(going||tour.hidden)return;going=true;ti=i;const t=TS[i]
  if(tEl&&t.s!=='#tip'){const hi=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--top'))||70;
   if(t.s==='.vid')scrollTo({top:0,behavior:'instant'});else scrollTo({top:tEl.getBoundingClientRect().top+scrollY-hi-16,behavior:'instant'})}
  tplace();$('h2',tc).focus({preventScroll:true});going=false}
-function tstart(){if(!tour.hidden)return;TS=TOUR.filter(t=>!t.c||t.c());keep=store.get('nm-last',0);tour.hidden=false;tgo(0)}
+function tstart(){if(!tour.hidden)return;TS=TOUR;keep=store.get('nm-last',0);tour.hidden=false;tgo(0)}
 function tend(back=true){if(tour.hidden)return;tour.hidden=true;tEl=null;lock(false);store.set('nm-tour',1);if(!back)return;
  store.set('nm-last',keep);if(!tip.hidden)close();if(here()!=='home')location.replace('#home');else home('')}
 tour.addEventListener('click',e=>{e.stopPropagation();if(going)return;const b=e.target.closest('button');if(!b)return;
@@ -274,6 +274,6 @@ document.addEventListener('keydown',e=>{if(tour.hidden)return;if(e.key==='Escape
 addEventListener('hashchange',()=>{if(!tour.hidden&&!going)tend(false)});
 addEventListener('scroll',tplace,{passive:true});addEventListener('resize',tplace);new ResizeObserver(tplace).observe(document.body);
 $('#tourgo').onclick=e=>{e.stopPropagation();tstart()};
-if(here()==='home'&&!store.get('nm-tour',0))(document.fonts?.ready??Promise.resolve()).then(()=>{if(here()==='home')tstart()});
+document.fonts?.ready.then(tplace);if(here()==='home'&&!store.get('nm-tour',0))tstart();
 }
 </script></body></html>
