@@ -198,6 +198,7 @@ section.in.pn{width:calc(min(100%,1240px) - 2*max(16px,4vw));margin-block:0 28px
 <style>
 #tip{overflow-y:auto;background:var(--card);border:2px solid var(--pen);border-radius:12px;padding:12px 16px 16px;flex:0 1 auto;overscroll-behavior:contain}
 #tip .x{float:left;border:0;background:var(--soft);width:44px;height:44px;border-radius:50%;font-size:22px;line-height:1}
+.cpc{border:1px dashed var(--pen);background:none;color:var(--pen);border-radius:8px;padding:6px 12px;margin:6px 0;font:inherit;font-size:16px}
 #tip .big{text-align:center;padding:6px 0 10px;overflow-x:auto;font-size:1.12em;border-bottom:1px solid var(--line);margin-bottom:8px}
 .gc h3{font-size:23px;color:var(--pen)}.gc p{margin:6px 0}.gc dt,.gc .lb{font-weight:700}.gc .w{background:var(--pink);border-radius:8px;padding:6px 10px}.gc .w b{color:var(--red)}.gc .e{background:var(--soft);border-radius:8px;padding:6px 10px}.gc a{font-weight:600}
 .syms{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:17px;color:var(--mut);margin:4px 0 8px}.why{background:var(--sun);border-radius:8px;padding:6px 10px;margin:0 0 10px}#tip details{border-top:1px solid var(--line);padding-top:6px}
@@ -275,11 +276,18 @@ const card=(g,link=1)=>`<h3>${g.t}</h3><p>${g.r}</p><p class="e"><b>مثال:</b
 const place=()=>{const a=$('aside');if(wide.matches&&a&&cur&&innerHeight-90-$('.vid').offsetHeight>=200){a.append(tip);tip.classList.remove('float')}else{document.body.append(tip);tip.classList.add('float')}};
 wide.addEventListener('change',place);
 const close=()=>{tip.hidden=true;last?.classList.remove('on');last?.focus?.({preventScroll:true});last=null};
+// في معاينة لوحة التحكم وحدها: زر ينسخ رمز التلميح أو المعادلة ليُلصق في بحث اللوحة
+const PV=/\/_preview\.html$/.test(location.pathname),cpb=(l,c)=>PV?`<button type="button" class="cpc" data-code="${c.replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;')}">${l}</button>`:'';
+tip.addEventListener('click',async e=>{const b=e.target.closest('.cpc');if(!b)return;e.stopPropagation();const c=b.dataset.code;try{await navigator.clipboard.writeText(c)}catch{const a=document.createElement('textarea');a.value=c;tip.append(a);a.select();document.execCommand('copy');a.remove()}b.textContent='نُسخ. الصقه في بحث اللوحة'});
 function open(el,ids,row){last?.classList.remove('on');last=el;el.classList.add('on');place();const t=el.dataset.t||'';let h='<button class="x" aria-label="إغلاق">×</button>';
  if(t){h+=`<div class="big"><span class="m" data-t="${t.replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;')}"></span></div>`;const s=SYM.filter(x=>x[0].test(t)).slice(0,5);if(s.length)h+='<div class="syms">'+s.map(x=>`<span><span class="m" data-t="${x[1]}"></span> : ${x[2]}</span>`).join('')+'</div>'}
+ // TX: تصحيح من لوحة التحكم لمعادلة بعينها، تلميح بديل أو ملاحظة
+ const pk=t&&ids[0]?.startsWith('p-')?t.replace(/^\\displaystyle\s*/,'').trim():'',tx=pk&&D.TX&&Object.hasOwn(D.TX,pk)?D.TX[pk]:null;
+ if(tx?.k&&GI['p-'+tx.k])ids=['p-'+tx.k];if(tx?.n)h+=`<div class="why"><b>في هذه المعادلة:</b> ${tx.n}</div>`;
+ if(pk)h+=cpb('نسخ رمز المعادلة','معادلة:'+pk);
  const why=row?.cells[1];if(why){const c=why.cloneNode(true);$$('.m',c).forEach(m=>{m.innerHTML='';delete m.dataset.r});h+=`<div class="why"><b>في هذه الخطوة:</b> ${c.innerHTML}</div>`}
  if(why&&ids[0]==='calc')ids=ids.slice(1);
- ids.forEach((i,k)=>{const g=GI[i];if(g)h+=k?`<details><summary>${g.t}</summary>${card(g)}</details>`:card(g)});
+ ids.forEach((i,k)=>{const g=GI[i];if(g){const c=card(g)+cpb('نسخ رمز التلميح','تلميح:'+i);h+=k?`<details><summary>${g.t}</summary>${c}</details>`:c}});
  tip.innerHTML=h;tip.hidden=false;tip.scrollTop=0;math(tip);$('.x',tip).onclick=close;for(const d of $$('details',tip))d.addEventListener('toggle',()=>math(d))
  if(tip.classList.contains('float')){const r=el.getBoundingClientRect(),hi=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--top'))+6,lim=innerHeight-tip.offsetHeight-10;if(r.bottom>lim||r.top<hi)scrollBy({top:r.height<lim-hi?r.top-(hi+lim-r.height)/2:r.top-hi,behavior:'smooth'})}}
 document.addEventListener('click',e=>{const ts=e.target.closest('.ts');if(ts){if(!blocked){e.preventDefault();play(+ts.dataset.s)}return}
